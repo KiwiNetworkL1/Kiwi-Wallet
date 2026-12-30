@@ -1,0 +1,105 @@
+/* Keep the existing responsive dimensions of the welcome and unlock screens. */
+.kw-art{
+ position:relative;isolation:isolate;border-radius:28%;
+ appearance:none;-webkit-appearance:none;overflow:visible;
+ -webkit-touch-callout:none;
+}
+.kw-art .kw-drift,.kw-glass,.kw-reflection,.kw-seeds{
+ display:block;position:absolute;inset:0;pointer-events:none;
+}
+.kw-art img{width:100%;height:auto;animation:none}
+.kw-art.illustration::after{
+ content:"";position:absolute;inset:88% 18% 0;z-index:-1;
+ background:radial-gradient(ellipse closest-side,#09061099,transparent);
+}
+.kw-small{width:clamp(50px,14vw,68px);aspect-ratio:1;flex:none}
+@media(max-width:375px){.kw-small{width:44px}}
+@media(max-width:340px){.kw-small{display:none}}
+
+/* Restrict the moving highlight to the glass, including on iOS. */
+.kw-reflection{
+ overflow:hidden;
+ -webkit-mask:url(/wallet.webp) center/contain no-repeat;
+ mask:url(/wallet.webp) center/contain no-repeat;
+ clip-path:polygon(1% 4%,74% 4%,74% 19%,99% 19%,99% 78%,82% 78%,78% 88%,78% 96%,1% 96%,1% 31%,24% 31%,24% 19%,1% 19%);
+}
+.kw-reflection::before,.kw-reflection::after{
+ content:"";position:absolute;inset:0;opacity:0;
+ background:linear-gradient(113deg,transparent 30%,#e0c3ff40 44%,#fff9 48%,#ede8ff36 50%,transparent 62%);
+}
+.kw-spark{
+ position:absolute;left:62%;top:52%;width:17%;aspect-ratio:1;
+ background:radial-gradient(closest-side,#fff 1%,#ddff9680 24%,transparent);
+ opacity:0;
+}
+.kw-spark::before{
+ content:"";position:absolute;inset:7%;
+ background:#fff;
+ clip-path:polygon(50% 0,56% 40%,64% 46%,96% 50%,64% 54%,56% 60%,50% 100%,44% 60%,36% 54%,4% 50%,36% 46%,44% 40%);
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .kw-art.illustration .kw-drift{animation:kw-float 6.4s ease-in-out infinite}
+ .kw-art.illustration::after{animation:kw-shadow 6.4s ease-in-out infinite}
+ .kw-reflection::before{animation:kw-shine 8s ease-in-out -5s infinite}
+ .kw-art.kw-lit .kw-glass{animation:kw-hop .8s cubic-bezier(.36,.02,.22,1)}
+ .kw-lit .kw-reflection::after{animation:kw-polish .62s ease-out .06s}
+ .kw-lit .kw-spark{animation:kw-glint .56s ease-out .19s}
+ /* Without intersecting masks the original still contains all three seeds. */
+ @supports (mask-composite:intersect){
+  .kw-art.illustration img{
+   mask-image:linear-gradient(transparent,#000 7%,#000 94%,transparent),
+    radial-gradient(ellipse 5.9% 5.9% at 18.5% 25%,transparent 81%,#000),
+    radial-gradient(ellipse 6.3% 6.3% at 79.5% 13%,transparent 85%,#000),
+    radial-gradient(ellipse 5.5% 5.5% at 83.875% 83%,transparent 86%,#000);
+   mask-composite:intersect;
+  }
+  /* Three 72px squares in the original 800px WebP, so no additional downloads. */
+  .kw-seeds i{
+   position:absolute;width:9%;height:9%;clip-path:circle(54%);
+   background:url(/wallet.webp) no-repeat;background-size:1111.111% auto;
+   animation:kw-seed 4.6s ease-in-out infinite;
+  }
+  .kw-seeds i:nth-child(1){left:14%;top:20.5%;background-position:15.385% 22.527%;--dx:-140%;--dy:-87%;--turn:-80deg}
+  .kw-seeds i:nth-child(2){left:75%;top:8.5%;background-position:82.418% 9.341%;--dx:120%;--dy:-77%;--turn:95deg;animation-delay:-2.2s}
+  .kw-seeds i:nth-child(3){left:79.375%;top:78.5%;background-position:87.225% 86.264%;--dx:116%;--dy:50%;--turn:55deg;animation-delay:-3.3s}
+  .kw-lit .kw-seeds i{animation:kw-burst .79s cubic-bezier(.27,.06,.22,1)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .kw-art:active{transform:none}
+ .kw-lit .kw-spark{opacity:.9}
+}
+@keyframes kw-float{
+ 0%,100%{transform:translateY(.6%) rotateZ(1deg)}
+ 50%{transform:translateY(-2%) rotateZ(-1.6deg)}
+}
+@keyframes kw-shadow{50%{opacity:.5;transform:scaleX(.82)}}
+@keyframes kw-seed{
+ 0%,100%{transform:translate(0,0)}
+ 50%{transform:translate(4%,-22%) rotate(14deg)}
+}
+@keyframes kw-hop{
+ 0%,100%{transform:none}
+ 16%{transform:translateY(2.4%) scale(.965) rotate(-2deg)}
+ 47%{transform:translateY(-5%) rotate(5deg)}
+ 76%{transform:translateY(1%) rotate(-1.4deg)}
+}
+@keyframes kw-burst{
+ 0%,100%{transform:translate(0,0)}
+ 40%{transform:translate(var(--dx),var(--dy)) rotate(var(--turn))}
+}
+@keyframes kw-shine{
+ 0%,68%{opacity:0;transform:translateX(-76%)}
+ 79%{opacity:.42}
+ 91%,100%{opacity:0;transform:translateX(76%)}
+}
+@keyframes kw-polish{
+ 0%{opacity:0;transform:translateX(-76%)}
+ 46%{opacity:.68}
+ 100%{opacity:0;transform:translateX(76%)}
+}
+@keyframes kw-glint{
+ 0%,100%{opacity:0;transform:scale(.3)}
+ 40%{opacity:1;transform:scale(1.2)}
+}

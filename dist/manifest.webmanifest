@@ -1,0 +1,17 @@
+{
+ "id":"/",
+ "name":"Kiwi Wallet",
+ "short_name":"Kiwi Wallet",
+ "description":"Portefeuille mobile Kiwi",
+ "lang":"fr",
+ "start_url":"/",
+ "scope":"/",
+ "display":"standalone",
+ "background_color":"#131217",
+ "theme_color":"#131217",
+ "icons":[
+  {"src":"/icon-192.png","sizes":"192x192","type":"image/png"},
+  {"src":"/icon-512.png","sizes":"512x512","type":"image/png"},
+  {"src":"/icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ]
+}
